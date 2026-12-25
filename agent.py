@@ -1,8 +1,7 @@
-
+ 
 import os
 
 from crewai import Agent, Task, Crew, LLM
-
 from tools import web_search
 
 
@@ -23,15 +22,13 @@ def create_assessment(user_data):
         role="Fitness and Education Progress Assistant",
 
         goal=(
-            "Analyze user-provided fitness goals and "
-            "educational progress and provide helpful "
-            "general guidance."
+            "Analyze educational progress and general "
+            "fitness goals and provide helpful guidance."
         ),
 
         backstory=(
             "You are a supportive AI assistant specializing "
-            "in general fitness habits, wellness education "
-            "and academic progress."
+            "in general fitness habits and educational progress."
         ),
 
         tools=[web_search],
@@ -42,34 +39,31 @@ def create_assessment(user_data):
 
     assessment_task = Task(
         description=f"""
-        Review the following user information:
+        Analyze the following information:
 
         {user_data}
 
-        Prepare a structured progress report containing:
+        Write a structured report with:
 
-        1. User Information Summary
+        1. User Information
         2. Education Progress
         3. Physical Activity Progress
-        4. Positive Achievements
+        4. Achievements
         5. Areas for Improvement
         6. General Recommendations
-        7. Suggested Next Steps
+        7. Next Steps
 
         Use web search when relevant.
 
-        Important:
-        - Do not make medical diagnoses.
-        - Do not determine military eligibility.
-        - Do not rank people based on body measurements.
-        - Do not invent missing information.
-        - Clearly distinguish suggestions from verified facts.
-        - Use simple and understandable language.
+        Do not invent information.
+        Do not make medical diagnoses.
+        Do not make recruitment eligibility decisions.
+        Use simple language.
         """,
 
         expected_output=(
-            "A well-organized progress report with "
-            "clear headings and practical suggestions."
+            "A clear and structured fitness and "
+            "education progress report."
         ),
 
         agent=fitness_agent
