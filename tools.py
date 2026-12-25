@@ -1,6 +1,6 @@
-
+ 
 from crewai.tools import tool
-from duckduckgo_search import DDGS
+from ddgs import DDGS
 
 
 @tool("Search the Web")
@@ -24,5 +24,5 @@ def web_search(query: str) -> str:
 
         return "\n\n".join(output)
 
-    except Exception as e:
-        return f"Search unavailable: {str(e)}"
+    except Exception as error:
+        return f"Search error: {str(error)}"
