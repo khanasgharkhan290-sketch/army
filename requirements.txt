@@ -1,7 +1,4 @@
-
+ 
 streamlit==1.52.2
-crewai==1.7.2
-crewai-tools==1.7.2
-groq==0.37.1
-duckduckgo-search==8.1.1
-python-dotenv==1.2.1
+crewai[litellm]==1.7.2
+ddgs==9.16.1
